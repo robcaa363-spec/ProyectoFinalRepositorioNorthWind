@@ -1,0 +1,618 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1700,
+  "model": {
+    "culture": "es-BO",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/PC-ROBERTO\\SERVER1;NorthWindDW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "PC-ROBERTO\\SERVER1",
+            "database": "NorthWindDW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "UsernamePassword",
+          "kind": "SQL",
+          "path": "pc-roberto\\server1;NorthWindDW",
+          "Username": "sa",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Customer",
+        "columns": [
+          {
+            "name": "CustomerSK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "CustomerSK"
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "CustomerID"
+          },
+          {
+            "name": "CustomerName",
+            "dataType": "string",
+            "sourceColumn": "CustomerName"
+          },
+          {
+            "name": "CustomerType",
+            "dataType": "string",
+            "sourceColumn": "CustomerType"
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email"
+          },
+          {
+            "name": "Phone",
+            "dataType": "string",
+            "sourceColumn": "Phone"
+          },
+          {
+            "name": "Address",
+            "dataType": "string",
+            "sourceColumn": "Address"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country"
+          },
+          {
+            "name": "EffectiveStartDate",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "EffectiveStartDate"
+          },
+          {
+            "name": "EffectiveEndDate",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "EffectiveEndDate"
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "boolean",
+            "isHidden": true,
+            "sourceColumn": "IsCurrent"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "LoadDate"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/PC-ROBERTO\\SERVER1;NorthWindDW\",",
+                "    dbo_Dim_Customer = Source{[Schema=\"dbo\",Item=\"Dim_Customer\"]}[Data]",
+                "in",
+                "    dbo_Dim_Customer"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Date",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DateKey"
+          },
+          {
+            "name": "FullDate",
+            "dataType": "dateTime",
+            "sourceColumn": "FullDate"
+          },
+          {
+            "name": "CalendarYear",
+            "dataType": "int64",
+            "sourceColumn": "CalendarYear"
+          },
+          {
+            "name": "CalendarQuarter",
+            "dataType": "int64",
+            "sourceColumn": "CalendarQuarter"
+          },
+          {
+            "name": "MonthNumber",
+            "dataType": "int64",
+            "sourceColumn": "MonthNumber"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName"
+          },
+          {
+            "name": "DayOfMonth",
+            "dataType": "int64",
+            "sourceColumn": "DayOfMonth"
+          },
+          {
+            "name": "DayOfWeek",
+            "dataType": "int64",
+            "sourceColumn": "DayOfWeek"
+          },
+          {
+            "name": "DayName",
+            "dataType": "string",
+            "sourceColumn": "DayName"
+          },
+          {
+            "name": "WeekOfYear",
+            "dataType": "int64",
+            "sourceColumn": "WeekOfYear"
+          },
+          {
+            "name": "IsWeekend",
+            "dataType": "boolean",
+            "isHidden": true,
+            "sourceColumn": "IsWeekend"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/PC-ROBERTO\\SERVER1;NorthWindDW\",",
+                "    dbo_Dim_Date = Source{[Schema=\"dbo\",Item=\"Dim_Date\"]}[Data]",
+                "in",
+                "    dbo_Dim_Date"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Employee",
+        "columns": [
+          {
+            "name": "EmployeeSK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "EmployeeSK"
+          },
+          {
+            "name": "EmployeeID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "EmployeeID"
+          },
+          {
+            "name": "EmployeeName",
+            "dataType": "string",
+            "sourceColumn": "EmployeeName"
+          },
+          {
+            "name": "JobTitle",
+            "dataType": "string",
+            "sourceColumn": "JobTitle"
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "sourceColumn": "Department"
+          },
+          {
+            "name": "HireDate",
+            "dataType": "dateTime",
+            "sourceColumn": "HireDate"
+          },
+          {
+            "name": "IsActive",
+            "dataType": "boolean",
+            "isHidden": true,
+            "sourceColumn": "IsActive"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "LoadDate"
+          },
+          {
+            "name": "UpdateDate",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "UpdateDate"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/PC-ROBERTO\\SERVER1;NorthWindDW\",",
+                "    dbo_Dim_Employee = Source{[Schema=\"dbo\",Item=\"Dim_Employee\"]}[Data]",
+                "in",
+                "    dbo_Dim_Employee"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Product",
+        "columns": [
+          {
+            "name": "ProductSK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ProductSK"
+          },
+          {
+            "name": "ProductID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ProductID"
+          },
+          {
+            "name": "ProductCode",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "ProductCode"
+          },
+          {
+            "name": "ProductName",
+            "dataType": "string",
+            "sourceColumn": "ProductName"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category"
+          },
+          {
+            "name": "Subcategory",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "Subcategory"
+          },
+          {
+            "name": "Brand",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "Brand"
+          },
+          {
+            "name": "UnitOfMeasure",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "UnitOfMeasure"
+          },
+          {
+            "name": "ListPrice",
+            "dataType": "double",
+            "sourceColumn": "ListPrice"
+          },
+          {
+            "name": "StandardCost",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "StandardCost"
+          },
+          {
+            "name": "EffectiveStartDate",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "EffectiveStartDate"
+          },
+          {
+            "name": "EffectiveEndDate",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "EffectiveEndDate"
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "boolean",
+            "isHidden": true,
+            "sourceColumn": "IsCurrent"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "LoadDate"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/PC-ROBERTO\\SERVER1;NorthWindDW\",",
+                "    dbo_Dim_Product = Source{[Schema=\"dbo\",Item=\"Dim_Product\"]}[Data]",
+                "in",
+                "    dbo_Dim_Product"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Supplier",
+        "columns": [
+          {
+            "name": "SupplierSK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "SupplierSK"
+          },
+          {
+            "name": "SupplierID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "SupplierID"
+          },
+          {
+            "name": "SupplierName",
+            "dataType": "string",
+            "sourceColumn": "SupplierName"
+          },
+          {
+            "name": "Address",
+            "dataType": "string",
+            "sourceColumn": "Address"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "Region"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "LoadDate"
+          },
+          {
+            "name": "UpdateDate",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "UpdateDate"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/PC-ROBERTO\\SERVER1;NorthWindDW\",",
+                "    dbo_Dim_Supplier = Source{[Schema=\"dbo\",Item=\"Dim_Supplier\"]}[Data]",
+                "in",
+                "    dbo_Dim_Supplier"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_Sales",
+        "columns": [
+          {
+            "name": "SalesKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "SalesKey"
+          },
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DateKey"
+          },
+          {
+            "name": "CustomerSK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "CustomerSK"
+          },
+          {
+            "name": "ProductSK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ProductSK"
+          },
+          {
+            "name": "EmployeeSK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "EmployeeSK"
+          },
+          {
+            "name": "SupplierSK",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "SupplierSK"
+          },
+          {
+            "name": "InvoiceNumber",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "InvoiceNumber"
+          },
+          {
+            "name": "LineNumber",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "LineNumber"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "double",
+            "sourceColumn": "Quantity"
+          },
+          {
+            "name": "UnitPrice",
+            "dataType": "double",
+            "sourceColumn": "UnitPrice"
+          },
+          {
+            "name": "DiscountAmount",
+            "dataType": "double",
+            "sourceColumn": "DiscountAmount"
+          },
+          {
+            "name": "GrossAmount",
+            "dataType": "double",
+            "sourceColumn": "GrossAmount"
+          },
+          {
+            "name": "NetAmount",
+            "dataType": "double",
+            "sourceColumn": "NetAmount"
+          },
+          {
+            "name": "TaxAmount",
+            "dataType": "double",
+            "sourceColumn": "TaxAmount"
+          },
+          {
+            "name": "TotalCost",
+            "dataType": "double",
+            "sourceColumn": "TotalCost"
+          },
+          {
+            "name": "Margin",
+            "dataType": "double",
+            "sourceColumn": "Margin"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/PC-ROBERTO\\SERVER1;NorthWindDW\",",
+                "    dbo_Fact_Sales = Source{[Schema=\"dbo\",Item=\"Fact_Sales\"]}[Data]",
+                "in",
+                "    dbo_Fact_Sales"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "cb53476f-fd52-449a-b358-d9bdb3491d08",
+        "fromTable": "Fact_Sales",
+        "fromColumn": "CustomerSK",
+        "toTable": "Customer",
+        "toColumn": "CustomerSK"
+      },
+      {
+        "name": "b7f82127-8cd2-4211-8150-fb1772647e0d",
+        "fromTable": "Fact_Sales",
+        "fromColumn": "DateKey",
+        "toTable": "Date",
+        "toColumn": "DateKey"
+      },
+      {
+        "name": "a8438e6d-78a0-447c-92ea-946f988652be",
+        "fromTable": "Fact_Sales",
+        "fromColumn": "EmployeeSK",
+        "toTable": "Employee",
+        "toColumn": "EmployeeSK"
+      },
+      {
+        "name": "cf8484e7-e171-4250-9c5f-823b9499b5f3",
+        "fromTable": "Fact_Sales",
+        "fromColumn": "ProductSK",
+        "toTable": "Product",
+        "toColumn": "ProductSK"
+      },
+      {
+        "name": "b13f4a44-2e1a-448b-b613-243fc3c0554d",
+        "fromTable": "Fact_Sales",
+        "fromColumn": "SupplierSK",
+        "toTable": "Supplier",
+        "toColumn": "SupplierSK"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "800"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
